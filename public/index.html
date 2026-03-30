@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book with Chris | Interior Design Appointments</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏠 Book with Chris</h1>
+      <p>Interior Design Appointments</p>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" data-view="book">Book Appointment</button>
+      <button class="nav-btn" data-view="appointments">View Appointments</button>
+    </nav>
+
+    <!-- Book Appointment View -->
+    <section id="book-view" class="view active">
+      <div class="form-card">
+        <h2>Schedule Your Consultation</h2>
+        <form id="appointment-form">
+          <div class="form-group">
+            <label for="client-name">Your Name</label>
+            <input type="text" id="client-name" name="client_name" required placeholder="Full name">
+          </div>
+          
+          <div class="form-group">
+            <label for="client-email">Email</label>
+            <input type="email" id="client-email" name="client_email" required placeholder="your@email.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="client-phone">Phone</label>
+            <input type="tel" id="client-phone" name="client_phone" placeholder="+1 (555) 000-0000">
+          </div>
+          
+          <div class="form-group">
+            <label for="appointment-date">Date</label>
+            <input type="date" id="appointment-date" name="date" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="appointment-time">Time</label>
+            <select id="appointment-time" name="time" required>
+              <option value="">Select a time...</option>
+              <option value="09:00">9:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="15:00">3:00 PM</option>
+              <option value="16:00">4:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="appointment-type">Type of Appointment</label>
+            <select id="appointment-type" name="appointment_type" required>
+              <option value="">Select type...</option>
+              <option value="consultation">Initial Consultation</option>
+              <option value="design">Design Review</option>
+              <option value="site-visit">Site Visit</option>
+              <option value="followup">Follow-up Meeting</option>
+              <option value="material-selection">Material Selection</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="house-type">Type of House</label>
+            <select id="house-type" name="house_type" required>
+              <option value="">Select house type...</option>
+              <option value="apartment">Apartment</option>
+              <option value="condo">Condo</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="single-family">Single Family Home</option>
+              <option value="commercial">Commercial Space</option>
+              <option value="office">Office</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="house-size">Approximate Size (sq ft)</label>
+            <input type="text" id="house-size" name="house_size" placeholder="e.g., 1500">
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Property Address</label>
+            <textarea id="address" name="address" placeholder="Full address for the appointment"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" placeholder="Any specific requirements, questions, or preferences?"></textarea>
+          </div>
+          
+          <button type="submit" class="btn primary">Book Appointment</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- View Appointments View -->
+    <section id="appointments-view" class="view">
+      <div class="filters">
+        <input type="text" id="search-filter" placeholder="Search by name or email...">
+        <select id="status-filter">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      
+      <div id="appointments-list" class="appointments-list">
+        No appointments yet
+      </div>
+    </section>
+
+    <!-- Appointment Detail Modal -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div id="modal-body"></div>
+        <div class="modal-actions">
+          <button id="confirm-btn" class="btn success">Confirm</button>
+          <button id="complete-btn" class="btn primary">Mark Complete</button>
+          <button id="cancel-btn" class="btn danger">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="data-footer">
+    <p>Data stored locally in your browser</p>
+    <button id="export-data" class="btn secondary">Export Data</button>
+    <button id="import-data" class="btn secondary">Import Data</button>
+    <input type="file" id="import-file" accept=".json" style="display: none;">
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

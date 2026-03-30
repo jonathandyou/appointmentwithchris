@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "builds": [
+    { "src": "public/**", "use": "static" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/public/$1" }
+  ]
+}
